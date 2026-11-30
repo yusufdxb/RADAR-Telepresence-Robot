@@ -2,10 +2,10 @@
   <img src="assets/RADAR.png" width="750"/>
 </p>
 
-<h1 align="center">RADAR, Remote Autonomous Doctor Assistance Robot</h1>
+<h1 align="center">RADAR</h1>
 
 <p align="center">
-  <em>Bringing clinical presence anywhere, in real time.</em>
+  <em>Remote teleoperation, live video and vital sign monitoring over a ROS 2 network.</em>
 </p>
 
 <p align="center">
@@ -51,7 +51,7 @@ The hardware prototype validated teleoperation, camera streaming, servo-driven p
 
 ```mermaid
 graph TD
-    GUI["OPERATOR GUI (Qt 6): Teleoperation, Video Feed, Vitals Display"]
+    GUI["Operator GUI (Qt 6): Teleoperation, Video Feed, Vitals Display"]
     Teleop["Teleop Node, /joy to /cmd_vel"]
     Camera["Camera Stream Node, USB Cam to Image Topic"]
     Base["Base Controller, Mobile Platform"]
@@ -99,7 +99,7 @@ All nodes communicate over standard ROS 2 topics, no tight coupling, no monolith
 
 ## GUI: Operator Interface
 
-The RADAR operator GUI is built with **Qt 6** and gives clinicians a single unified interface to control the robot and monitor the patient, without touching a terminal.
+The RADAR operator GUI is built with **Qt 6** and is designed to give clinicians a single unified interface to control the robot and monitor the patient, without touching a terminal.
 
 **Panels include:**
 - Live video feed with pan-tilt controls
@@ -193,34 +193,23 @@ All nodes communicate over standard ROS 2 topics and can be monitored with `ros2
 
 ---
 
-## Project Status
+## Validation
 
-Hardware access has ended. The prototype was built and tested; the codebase reflects the full intended design.
-
-**Validated on hardware:**
-- [x] Joystick teleoperation (joystick → `/cmd_vel` → mobile base)
-- [x] Live video streaming (USB camera → ROS 2 image topic)
-- [x] Pan-tilt servo control (joystick axes → GPIO-driven servos via gpiozero)
-- [x] Vital sign monitoring (MAX30102 I2C driver, HR and SpO₂ peak detection)
-
-**Implemented, not hardware-tested:**
-- [x] Qt 6 operator GUI (rclcpp spin thread, live video panel, vitals display, pan-tilt sliders)
-
-**Not implemented:**
-- [ ] Two-way audio
-- [ ] Autonomous navigation (Nav2)
-- [ ] Wide-area network streaming (WebRTC / RTSP)
+| Component | Evidence | Environment |
+|---|---|---|
+| Joystick teleoperation | joystick to `/cmd_vel` to mobile base | Hardware prototype |
+| Live video streaming | USB camera to ROS 2 image topic | Hardware prototype |
+| Pan-tilt servo control | joystick axes to GPIO-driven servos via gpiozero | Hardware prototype |
+| Vital sign monitoring | MAX30102 I2C driver, HR and SpO₂ peak detection | Hardware prototype |
+| Qt 6 operator GUI | rclcpp spin thread, live video panel, vitals display, pan-tilt sliders | Implemented in `gui/` (outside the hardware-prototype runs) |
 
 ---
 
-## Future Work
+## Design extensions
 
-The modular ROS 2 architecture makes RADAR straightforward to extend:
-
-- **Autonomous navigation**: drop in a Nav2 stack without touching existing nodes
-- **Expanded sensing**: thermal camera, additional vitals sensors
-- **Wide-area networking**: VPN or WebRTC for operation beyond the local network
-- **AI-assisted triage**: integrate a vision model for automated patient assessment
+- **Autonomous navigation**: add a Nav2 stack alongside the existing nodes
+- **Two-way audio**
+- **Wide-area streaming**: WebRTC / RTSP, or VPN, for operation beyond the local network
 
 ---
 
