@@ -51,7 +51,7 @@ The hardware prototype validated teleoperation, camera streaming, servo-driven p
 
 ```mermaid
 graph TD
-    GUI["OPERATOR GUI (Qt 6): Teleoperation, Video Feed, Vitals Display"]
+    GUI["Operator GUI (Qt 6): Teleoperation, Video Feed, Vitals Display"]
     Teleop["Teleop Node, /joy to /cmd_vel"]
     Camera["Camera Stream Node, USB Cam to Image Topic"]
     Base["Base Controller, Mobile Platform"]
@@ -99,7 +99,7 @@ All nodes communicate over standard ROS 2 topics, no tight coupling, no monolith
 
 ## GUI: Operator Interface
 
-The RADAR operator GUI is built with **Qt 6** and gives clinicians a single unified interface to control the robot and monitor the patient, without touching a terminal.
+The RADAR operator GUI is built with **Qt 6** and is designed to give clinicians a single unified interface to control the robot and monitor the patient, without touching a terminal.
 
 **Panels include:**
 - Live video feed with pan-tilt controls
@@ -197,15 +197,15 @@ All nodes communicate over standard ROS 2 topics and can be monitored with `ros2
 
 | Component | Evidence | Environment |
 |---|---|---|
-| Joystick teleoperation | joystick to `/cmd_vel` to mobile base | Prototype robot (on-robot trial) |
-| Live video streaming | USB camera to ROS 2 image topic | Prototype robot (on-robot trial) |
-| Pan-tilt servo control | joystick axes to GPIO-driven servos via gpiozero | Prototype robot (on-robot trial) |
-| Vital sign monitoring | MAX30102 I2C driver, HR and SpO₂ peak detection | Prototype robot (on-robot trial) |
-| Qt 6 operator GUI | rclcpp spin thread, live video panel, vitals display, pan-tilt sliders | Implemented in `gui/` |
+| Joystick teleoperation | joystick to `/cmd_vel` to mobile base | Hardware prototype |
+| Live video streaming | USB camera to ROS 2 image topic | Hardware prototype |
+| Pan-tilt servo control | joystick axes to GPIO-driven servos via gpiozero | Hardware prototype |
+| Vital sign monitoring | MAX30102 I2C driver, HR and SpO₂ peak detection | Hardware prototype |
+| Qt 6 operator GUI | rclcpp spin thread, live video panel, vitals display, pan-tilt sliders | Implemented in `gui/` (outside the hardware-prototype runs) |
 
 ---
 
-## Roadmap
+## Design extensions
 
 - **Autonomous navigation**: add a Nav2 stack alongside the existing nodes
 - **Two-way audio**
