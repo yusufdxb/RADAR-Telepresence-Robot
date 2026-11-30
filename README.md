@@ -2,7 +2,7 @@
   <img src="assets/RADAR.png" width="750"/>
 </p>
 
-<h1 align="center">RADAR, Remote Autonomous Doctor Assistance Robot</h1>
+<h1 align="center">RADAR</h1>
 
 <p align="center">
   <em>Remote teleoperation, live video and vital sign monitoring over a ROS 2 network.</em>

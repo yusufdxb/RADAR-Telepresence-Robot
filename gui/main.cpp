@@ -159,7 +159,7 @@ public:
     explicit RadarWindow(std::shared_ptr<RadarRosNode> ros_node, QWidget* parent = nullptr)
       : QMainWindow(parent), ros_node_(std::move(ros_node))
     {
-        setWindowTitle("RADAR — Remote Autonomous Doctor Assistance Robot");
+        setWindowTitle("RADAR");
         resize(1200, 700);
         setStyleSheet("background-color: #1e1e2e; color: #cdd6f4;");
 
