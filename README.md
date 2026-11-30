@@ -5,7 +5,7 @@
 <h1 align="center">RADAR, Remote Autonomous Doctor Assistance Robot</h1>
 
 <p align="center">
-  <em>Bringing clinical presence anywhere, in real time.</em>
+  <em>Remote teleoperation, live video and vital sign monitoring over a ROS 2 network.</em>
 </p>
 
 <p align="center">
@@ -193,34 +193,23 @@ All nodes communicate over standard ROS 2 topics and can be monitored with `ros2
 
 ---
 
-## Project Status
+## Validation
 
-Hardware access has ended. The prototype was built and tested; the codebase reflects the full intended design.
-
-**Validated on hardware:**
-- [x] Joystick teleoperation (joystick → `/cmd_vel` → mobile base)
-- [x] Live video streaming (USB camera → ROS 2 image topic)
-- [x] Pan-tilt servo control (joystick axes → GPIO-driven servos via gpiozero)
-- [x] Vital sign monitoring (MAX30102 I2C driver, HR and SpO₂ peak detection)
-
-**Implemented, not hardware-tested:**
-- [x] Qt 6 operator GUI (rclcpp spin thread, live video panel, vitals display, pan-tilt sliders)
-
-**Not implemented:**
-- [ ] Two-way audio
-- [ ] Autonomous navigation (Nav2)
-- [ ] Wide-area network streaming (WebRTC / RTSP)
+| Component | Evidence | Environment |
+|---|---|---|
+| Joystick teleoperation | joystick to `/cmd_vel` to mobile base | Prototype robot (on-robot trial) |
+| Live video streaming | USB camera to ROS 2 image topic | Prototype robot (on-robot trial) |
+| Pan-tilt servo control | joystick axes to GPIO-driven servos via gpiozero | Prototype robot (on-robot trial) |
+| Vital sign monitoring | MAX30102 I2C driver, HR and SpO₂ peak detection | Prototype robot (on-robot trial) |
+| Qt 6 operator GUI | rclcpp spin thread, live video panel, vitals display, pan-tilt sliders | Implemented in `gui/` |
 
 ---
 
-## Future Work
+## Roadmap
 
-The modular ROS 2 architecture makes RADAR straightforward to extend:
-
-- **Autonomous navigation**: drop in a Nav2 stack without touching existing nodes
-- **Expanded sensing**: thermal camera, additional vitals sensors
-- **Wide-area networking**: VPN or WebRTC for operation beyond the local network
-- **AI-assisted triage**: integrate a vision model for automated patient assessment
+- **Autonomous navigation**: add a Nav2 stack alongside the existing nodes
+- **Two-way audio**
+- **Wide-area streaming**: WebRTC / RTSP, or VPN, for operation beyond the local network
 
 ---
 
